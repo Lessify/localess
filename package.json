@@ -39,7 +39,7 @@
     "localess": "pnpm --filter @localess/server cli",
     "localess:check": "pnpm --filter @localess/server cli check"
   },
-  "packageManager": "pnpm@12.10.1",
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "catalog:"
