@@ -1,4 +1,5 @@
 import { ContentsPage } from '../pages/contents.page';
+import { closeDialog } from '../pages/dialogs';
 import type { AppApi } from '../support/app-api';
 import { Cdn, contentById } from '../support/contents';
 import { FIELDS, levelTitle, translated } from '../support/contents-fields';
@@ -212,11 +213,11 @@ test.describe('Contents → a prepared space with every field kind', () => {
     await expect(imagesOnly.row('red.png')).toBeVisible();
     await expect(imagesOnly.row('blue.jpg')).toBeVisible();
     await expect(imagesOnly.row('readme.txt')).toHaveCount(0);
-    await imagesOnly.picker.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(imagesOnly.picker);
     await expect(imagesOnly.picker).toBeHidden();
     const anyFile = await contents.openAssetPicker('Add Assets', 'Media');
     await expect(anyFile.row('readme.txt')).toBeVisible();
-    await anyFile.picker.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(anyFile.picker);
     await expect(anyFile.picker).toBeHidden();
     await contents.pickAssets('Add Asset', ['blue.jpg'], 'Media');
     await contents.pickAssets('Add Assets', ['red.png', 'readme.txt'], 'Media');

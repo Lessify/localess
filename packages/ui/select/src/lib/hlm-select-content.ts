@@ -1,13 +1,14 @@
 import { BooleanInput } from '@angular/cdk/coercion';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { BrnSelectContent } from '@spartan-ng/brain/select';
+import { BrnSelectContent, BrnSelectList } from '@spartan-ng/brain/select';
 import { classes, hlm } from '@spartan-ng/helm/utils';
 import { HlmSelectScrollDown } from './hlm-select-scroll-down';
 import { HlmSelectScrollUp } from './hlm-select-scroll-up';
 
 @Component({
 	selector: 'hlm-select-content',
-	imports: [HlmSelectScrollUp, HlmSelectScrollDown],
+	exportAs: 'hlmSelectContent',
+	imports: [HlmSelectScrollUp, HlmSelectScrollDown, BrnSelectList],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	hostDirectives: [BrnSelectContent],
 	template: `
@@ -15,7 +16,7 @@ import { HlmSelectScrollUp } from './hlm-select-scroll-up';
 			<hlm-select-scroll-up />
 		}
 
-		<div role="listbox" [class]="_computedListboxClasses()">
+		<div brnSelectList [class]="_computedListboxClasses()">
 			<ng-content />
 		</div>
 
@@ -30,6 +31,9 @@ export class HlmSelectContent {
 	public readonly showScroll = input<boolean, BooleanInput>(false, { transform: booleanAttribute });
 
 	constructor() {
-		classes(() => 'spartan-select-content relative flex w-(--brn-select-width) overflow-x-hidden overflow-y-auto');
+		classes(() => [
+			'spartan-select-content relative flex w-(--brn-select-width) overflow-x-hidden overflow-y-auto',
+			this.showScroll() && 'scroll-py-6',
+		]);
 	}
 }

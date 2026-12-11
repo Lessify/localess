@@ -1,4 +1,4 @@
-import { cancel, dialog, rowMenu } from '../pages/dialogs';
+import { cancel, closeDialog, dialog, rowMenu } from '../pages/dialogs';
 import { SchemasPage } from '../pages/schemas.page';
 import { CSRF } from '../support/app-api';
 import { expect, test, uniqueId } from '../support/fixtures';
@@ -86,7 +86,7 @@ test.describe('Schemas → edit ID and delete', () => {
     await expect(info).toContainText(`Schema '${name}' can not be deleted while it is in use.`);
     await expect(info).toContainText('Home');
     await expect(info.getByRole('button', { name: 'OK' })).toHaveCount(0);
-    await info.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(info);
     await expect(info).toBeHidden();
 
     // Edit ID: the dialog names the usage and keeps Save disabled.

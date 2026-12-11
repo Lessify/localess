@@ -24,6 +24,14 @@ export async function cancel(form: Locator): Promise<void> {
 }
 
 /**
+ * Clicks a dialog's Close button. The corner ✕ is named "Close" too (Spartan's `closeLabel`; "close" before 1.11), so a
+ * dialog with a Close in its footer has two. The footer one comes first in the DOM; either closes the dialog.
+ */
+export async function closeDialog(dialog: Locator): Promise<void> {
+  await dialog.getByRole('button', { name: 'Close', exact: true }).first().click();
+}
+
+/**
  * Answers the native `confirm()` the next click raises (the unsaved-changes guard), and returns its message.
  * Register before the click: `const asked = answerConfirm(page, false); await click; expect(await asked)...`.
  */

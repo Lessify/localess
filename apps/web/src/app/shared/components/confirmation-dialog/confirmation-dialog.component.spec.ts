@@ -13,7 +13,7 @@ describe('ConfirmationDialogComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: DIALOG_DATA, useValue: context },
-        { provide: BrnDialogRef, useValue: { close } },
+        { provide: BrnDialogRef, useValue: { close, registerDescription: vi.fn(), unregisterDescription: vi.fn() } },
       ],
     });
     const fixture = TestBed.createComponent(ConfirmationDialogComponent);

@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 
 import { AssetsPage } from '../pages/assets.page';
 import { ContentsPage } from '../pages/contents.page';
-import { choose } from '../pages/dialogs';
+import { choose, closeDialog } from '../pages/dialogs';
 import { bulkListed, bulkRange, LARGE_ASSETS } from '../support/assets-large';
 import { contentById } from '../support/contents';
 import { textFile } from '../support/files';
@@ -125,12 +125,12 @@ test.describe('Assets → a folder of 1,000 files', () => {
     const images = await contents.openAssetPicker('Add Assets', 'Bulk', 'Images');
     await expect(images.picker.getByText(`${LARGE_ASSETS.images} total items`)).toBeVisible();
     await expect(paginator(images.picker).status).toHaveText('Page 1 of 5');
-    await images.picker.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(images.picker);
 
     // The any-file field: all 1,000.
     const files = await contents.openAssetPicker('Add Assets', 'Bulk', 'Files');
     await expect(files.picker.getByText(`${LARGE_ASSETS.files} total items`)).toBeVisible();
-    await files.picker.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(files.picker);
 
     // Action: pick two images; save.
     await contents.pickAssets('Add Assets', [bulkListed(10), bulkListed(20)], 'Bulk', 'Images');

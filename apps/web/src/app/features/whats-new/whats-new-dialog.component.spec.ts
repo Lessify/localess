@@ -11,7 +11,9 @@ const LABELS: WhatsNewLabel[] = ['new', 'improved', 'fixed'];
 describe('WhatsNewDialogComponent', () => {
   function setup() {
     // `hlmDialogClose` on the footer button injects the ref, so the dialog cannot render without it.
-    TestBed.configureTestingModule({ providers: [{ provide: BrnDialogRef, useValue: { close: vi.fn() } }] });
+    TestBed.configureTestingModule({
+      providers: [{ provide: BrnDialogRef, useValue: { close: vi.fn(), registerDescription: vi.fn(), unregisterDescription: vi.fn() } }],
+    });
     const fixture = TestBed.createComponent(WhatsNewDialogComponent);
     fixture.detectChanges();
     return fixture;

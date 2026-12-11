@@ -12,7 +12,7 @@ describe('WebhookSecretDialogComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: DIALOG_DATA, useValue: { name: 'Site', secret: 'whsec_abc' } },
-        { provide: BrnDialogRef, useValue: { close: vi.fn() } },
+        { provide: BrnDialogRef, useValue: { close: vi.fn(), registerDescription: vi.fn(), unregisterDescription: vi.fn() } },
         { provide: NotificationService, useValue: { success } },
       ],
     });

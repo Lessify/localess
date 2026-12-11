@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { classes } from '@spartan-ng/helm/utils';
-import { createPageArray, outOfBoundCorrection } from './hlm-numbered-pagination';
+import { createPageArray, keepPaginationFocus, outOfBoundCorrection } from './hlm-numbered-pagination';
 import { HlmPagination } from './hlm-pagination';
 import { HlmPaginationContent } from './hlm-pagination-content';
 import { HlmPaginationEllipsis } from './hlm-pagination-ellipsis';
@@ -19,9 +19,13 @@ import { HlmPaginationItem } from './hlm-pagination-item';
 import { HlmPaginationLink } from './hlm-pagination-link';
 import { HlmPaginationNext } from './hlm-pagination-next';
 import { HlmPaginationPrevious } from './hlm-pagination-previous';
+import { injectHlmPaginationConfig } from './hlm-pagination.token';
+
+let nextId = 0;
 
 @Component({
 	selector: 'hlm-numbered-pagination-query-params',
+	exportAs: 'hlmNumberedPaginationQueryParams',
 	imports: [
 		HlmPagination,
 		HlmPaginationContent,
@@ -34,11 +38,11 @@ import { HlmPaginationPrevious } from './hlm-pagination-previous';
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template: `
-		<div class="flex items-center gap-1 text-sm text-nowrap text-gray-600">
+		<div class="text-muted-foreground flex items-center gap-1 text-sm text-nowrap">
 			<b>{{ totalItems() }}</b>
-			total items |
+			{{ totalItemsLabel() }} |
 			<b>{{ _lastPageNumber() }}</b>
-			pages
+			{{ pagesLabel() }}
 		</div>
 
 		<nav hlmPagination>
@@ -49,6 +53,8 @@ import { HlmPaginationPrevious } from './hlm-pagination-previous';
 							[link]="link()"
 							[queryParams]="{ page: currentPage() - 1 }"
 							queryParamsHandling="merge"
+							[text]="previousLabel()"
+							[aria-label]="previousAriaLabel()"
 						/>
 					</li>
 				}
@@ -64,6 +70,7 @@ import { HlmPaginationPrevious } from './hlm-pagination-previous';
 								[queryParams]="{ page }"
 								queryParamsHandling="merge"
 								[isActive]="currentPage() === page"
+								[attr.tabindex]="currentPage() === page ? -1 : null"
 							>
 								{{ page }}
 							</a>
@@ -77,6 +84,8 @@ import { HlmPaginationPrevious } from './hlm-pagination-previous';
 							[link]="link()"
 							[queryParams]="{ page: currentPage() + 1 }"
 							queryParamsHandling="merge"
+							[text]="nextLabel()"
+							[aria-label]="nextAriaLabel()"
 						/>
 					</li>
 				}
@@ -84,8 +93,9 @@ import { HlmPaginationPrevious } from './hlm-pagination-previous';
 		</nav>
 
 		<!-- Show Page Size selector -->
+		<label class="sr-only" [for]="_pageSizeTriggerId">{{ pageSizeAriaLabel() }}</label>
 		<hlm-select [(value)]="itemsPerPage" class="ml-auto">
-			<hlm-select-trigger class="w-fit">
+			<hlm-select-trigger class="w-fit" [buttonId]="_pageSizeTriggerId">
 				<hlm-select-value />
 			</hlm-select-trigger>
 			<hlm-select-content *hlmSelectPortal>
@@ -99,6 +109,8 @@ import { HlmPaginationPrevious } from './hlm-pagination-previous';
 	`,
 })
 export class HlmNumberedPaginationQueryParams {
+	private readonly _config = injectHlmPaginationConfig();
+
 	/**
 	 * The current (active) page.
 	 */
@@ -144,6 +156,50 @@ export class HlmNumberedPaginationQueryParams {
 	 */
 	public readonly pageSizes = input<number[]>([10, 20, 50, 100]);
 
+	/**
+	 * The label for total items or pages to show
+	 * Defaults to config's totalItemsLabel
+	 */
+	public readonly totalItemsLabel = input<string>(this._config.totalItemsLabel);
+
+	/**
+	 * The label for pages to show
+	 * Defaults to config's pagesLabel
+	 */
+	public readonly pagesLabel = input<string>(this._config.pagesLabel);
+
+	/**
+	 * The label to show on the next button
+	 * Defaults to config's nextLabel
+	 */
+	public readonly nextLabel = input<string>(this._config.nextLabel);
+
+	/**
+	 * The aria-label to show on the next button
+	 * Defaults to config's nextAriaLabel
+	 */
+	public readonly nextAriaLabel = input<string>(this._config.nextAriaLabel);
+
+	/**
+	 * The label to show on the previous button
+	 * Defaults to config's previousLabel
+	 */
+	public readonly previousLabel = input<string>(this._config.previousLabel);
+
+	/**
+	 * The aria-label to show on the previous button
+	 * Defaults to config's previousAriaLabel
+	 */
+	public readonly previousAriaLabel = input<string>(this._config.previousAriaLabel);
+
+	/**
+	 * The accessible label of the page size selector
+	 * Defaults to config's pageSizeAriaLabel
+	 */
+	public readonly pageSizeAriaLabel = input<string>(this._config.pageSizeAriaLabel);
+
+	protected readonly _pageSizeTriggerId = `hlm-numbered-pagination-query-params-page-size-${nextId++}`;
+
 	protected readonly _pageSizesWithCurrent = computed(() => {
 		const pageSizes = this.pageSizes();
 		return pageSizes.includes(this.itemsPerPage())
@@ -176,5 +232,6 @@ export class HlmNumberedPaginationQueryParams {
 
 	constructor() {
 		classes(() => 'flex items-center justify-between gap-2 px-4 py-2');
+		keepPaginationFocus(this._pages, this.showEdges);
 	}
 }

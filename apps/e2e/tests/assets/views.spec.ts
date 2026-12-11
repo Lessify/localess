@@ -1,4 +1,5 @@
 import { AssetsPage } from '../pages/assets.page';
+import { closeDialog } from '../pages/dialogs';
 import { pdfFile, pngFile } from '../support/files';
 import { expect, test } from '../support/fixtures';
 
@@ -54,8 +55,7 @@ test.describe('Assets → grid layout and preview', () => {
     await expect(assets.preview.getByRole('img', { name: 'hero.png' })).toBeVisible();
     await expect(assets.preview).toContainText('hero.png');
     await expect(assets.preview).toContainText('W1 x H1');
-    // Exact: the corner button is "close".
-    await assets.preview.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(assets.preview);
     await expect(assets.preview).toHaveCount(0);
 
     // A PDF has no preview. Barrier: the image clicked after it opens its preview, the only dialog (a dialog of the
@@ -64,7 +64,7 @@ test.describe('Assets → grid layout and preview', () => {
     await assets.row('hero.png').click();
     await expect(assets.preview).toContainText('hero.png');
     await expect(page.getByRole('dialog')).toHaveCount(1);
-    await assets.preview.getByRole('button', { name: 'Close', exact: true }).click();
+    await closeDialog(assets.preview);
     await expect(page.getByRole('dialog')).toHaveCount(0);
 
     // Grid layout: the picture opens it too.

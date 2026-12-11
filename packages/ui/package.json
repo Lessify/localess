@@ -13,12 +13,11 @@
     "@ng-icons/lucide": "catalog:",
     "@spartan-ng/brain": "catalog:",
     "class-variance-authority": "catalog:",
-    "clsx": "catalog:",
+    "cn": "catalog:",
     "embla-carousel": "catalog:",
     "embla-carousel-angular": "catalog:",
     "ngx-scrollbar": "catalog:",
     "rxjs": "catalog:",
-    "tailwind-merge": "catalog:",
     "tslib": "catalog:"
   }
 }

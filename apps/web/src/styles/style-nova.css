@@ -218,7 +218,7 @@
 	}
 
 	.spartan-button-variant-default {
-		@apply bg-primary text-primary-foreground [a]:hover:bg-primary/80;
+		@apply bg-primary text-primary-foreground hover:bg-primary/80;
 	}
 
 	.spartan-button-variant-outline {
@@ -338,8 +338,12 @@
 	}
 
 	/* MARK: Chart */
+	.spartan-chart {
+		@apply block w-full text-xs;
+	}
+
 	.spartan-chart-tooltip {
-		@apply border-border/50 bg-background gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl;
+		@apply [--ts-chart-tooltip-background:var(--popover)] [--ts-chart-tooltip-border-radius:var(--radius)] [--ts-chart-tooltip-border:1px_solid_var(--border)] [--ts-chart-tooltip-color:var(--popover-foreground)] [--ts-chart-tooltip-font:500_var(--text-xs)/var(--text-xs--line-height)_var(--font-sans)] [--ts-chart-tooltip-padding:--spacing(1.5)_--spacing(2.5)] [--ts-chart-tooltip-shadow:var(--shadow-xl)];
 	}
 
 	/* MARK: Checkbox */
@@ -349,6 +353,55 @@
 
 	.spartan-checkbox-indicator {
 		@apply [&>ng-icon]:text-[length:--spacing(3.5)];
+	}
+
+	/* MARK: Code Block */
+	.spartan-code-block {
+		@apply has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 data-[size=sm]:text-xs;
+	}
+
+	.spartan-code-block-variant-default {
+		@apply border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring border;
+	}
+
+	.spartan-code-block-variant-destructive {
+		@apply border-destructive/30 text-destructive dark:border-destructive/40 border;
+	}
+
+	.spartan-code-block-header {
+		@apply text-muted-foreground group-data-[variant=destructive]/code-block:text-destructive gap-2 px-3 pt-3 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pt-2.5;
+	}
+
+	.spartan-code-block-footer {
+		@apply text-muted-foreground gap-2 px-3 pb-3 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pb-2.5;
+	}
+
+	.spartan-code-block-title {
+		@apply text-foreground group-data-[variant=destructive]/code-block:text-destructive font-sans text-sm font-medium group-data-[size=sm]/code-block:text-xs [&_ng-icon:not([class*='text-'])]:text-[length:--spacing(3.5)] *:[ng-icon]:me-1.5;
+	}
+
+	.spartan-code-block-actions {
+		@apply [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-foreground/10 -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:m-0 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 [[data-slot=code-block]>&]:*:[button]:ring-1;
+	}
+
+	.spartan-code-block-content {
+		@apply px-3 py-3 leading-relaxed group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:py-2.5 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5;
+	}
+
+	.spartan-code-block-line {
+		@apply before:text-muted-foreground after:text-muted-foreground -mx-3 px-3 group-data-[size=sm]/code-block:-mx-2.5 group-data-[size=sm]/code-block:px-2.5 before:min-w-6 before:text-end after:start-1 in-data-numbered:gap-x-3;
+	}
+
+	.spartan-code-block-line-variant-highlighted {
+		@apply bg-muted;
+	}
+
+	.spartan-code-block-line-variant-added {
+		@apply bg-muted after:content-['+'];
+	}
+
+	.spartan-code-block-line-variant-removed {
+		@apply bg-destructive/10 after:text-destructive after:content-['-'];
 	}
 
 	/* MARK: Combobox */
@@ -594,6 +647,163 @@
 		@apply gap-2.5 text-sm;
 	}
 
+	/* MARK: Marker */
+	.spartan-marker {
+		@apply text-muted-foreground gap-2 text-sm;
+	}
+
+	.spartan-marker-variant-separator {
+		@apply before:bg-border after:bg-border before:me-1 before:h-px before:min-w-0 before:flex-1 after:ms-1 after:h-px after:min-w-0 after:flex-1;
+	}
+
+	.spartan-marker-variant-border {
+		@apply border-border border-b pb-2;
+	}
+
+	.spartan-marker-icon {
+		@apply size-4 shrink-0;
+	}
+
+	.spartan-marker-content {
+		@apply min-w-0;
+	}
+
+	/* MARK: Message Scroller */
+	.spartan-message-scroller-content {
+		@apply gap-6;
+	}
+
+	/* MARK: Message */
+	.spartan-message {
+		@apply gap-2 text-sm;
+	}
+
+	.spartan-message-group {
+		@apply gap-2;
+	}
+
+	.spartan-message-avatar {
+		@apply bg-muted min-w-8 rounded-full;
+	}
+
+	.spartan-message-content {
+		@apply gap-2.5;
+	}
+
+	.spartan-message-header {
+		@apply text-muted-foreground px-3 text-xs font-medium;
+	}
+
+	.spartan-message-footer {
+		@apply text-muted-foreground px-3 text-xs font-medium;
+	}
+
+	/* MARK: Bubble */
+	.spartan-bubble {
+		@apply max-w-[80%] gap-1;
+	}
+
+	.spartan-bubble-group {
+		@apply gap-2;
+	}
+
+	.spartan-bubble-content {
+		@apply rounded-xl px-3 py-2 text-sm leading-relaxed;
+	}
+
+	.spartan-bubble-reactions {
+		@apply bg-muted ring-card gap-1 rounded-full px-1.5 py-0.5 text-xs ring-3;
+	}
+
+	.spartan-bubble-variant-default {
+		@apply *:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80;
+	}
+
+	.spartan-bubble-variant-secondary {
+		@apply *:data-[slot=bubble-content]:bg-secondary *:data-[slot=bubble-content]:text-secondary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-secondary/80;
+	}
+
+	.spartan-bubble-variant-muted {
+		@apply *:data-[slot=bubble-content]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)];
+	}
+
+	.spartan-bubble-variant-tinted {
+		@apply *:data-[slot=bubble-content]:text-foreground *:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] dark:*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)];
+	}
+
+	.spartan-bubble-variant-outline {
+		@apply *:data-[slot=bubble-content]:border-border *:data-[slot=bubble-content]:bg-background [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30 *:data-[slot=bubble-content]:border;
+	}
+
+	.spartan-bubble-variant-ghost {
+		@apply [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50 border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0;
+	}
+
+	.spartan-bubble-variant-destructive {
+		@apply *:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive dark:*:data-[slot=bubble-content]:bg-destructive/20 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30;
+	}
+
+	/* MARK: Attachment */
+	.spartan-attachment {
+		@apply bg-card text-card-foreground rounded-xl border;
+	}
+
+	.spartan-attachment-size-default {
+		@apply gap-2 text-sm has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2;
+	}
+
+	.spartan-attachment-size-sm {
+		@apply gap-2 text-xs has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 has-data-[slot=attachment-media]:p-1.5;
+	}
+
+	.spartan-attachment-size-xs {
+		@apply gap-1.5 rounded-lg text-xs has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 has-data-[slot=attachment-media]:p-1;
+	}
+
+	.spartan-attachment-orientation-horizontal {
+		@apply min-w-40 items-center;
+	}
+
+	.spartan-attachment-orientation-vertical {
+		@apply w-24 flex-col has-data-[slot=attachment-content]:w-30;
+	}
+
+	.spartan-attachment-media {
+		@apply bg-muted text-foreground w-10 rounded-lg;
+	}
+
+	.spartan-attachment-media-variant-icon {
+		@apply bg-muted;
+	}
+
+	.spartan-attachment-media-variant-image {
+		@apply opacity-60 group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100;
+	}
+
+	.spartan-attachment-content {
+		@apply min-w-0 flex-1 leading-tight;
+	}
+
+	.spartan-attachment-title {
+		@apply truncate text-sm font-medium;
+	}
+
+	.spartan-attachment-description {
+		@apply text-muted-foreground mt-0.5 truncate text-xs;
+	}
+
+	.spartan-attachment-actions {
+		@apply shrink-0 items-center;
+	}
+
+	.spartan-attachment-trigger {
+		@apply absolute inset-0 z-10 outline-none;
+	}
+
+	.spartan-attachment-group {
+		@apply gap-2.5 py-1;
+	}
+
 	/* MARK: Field */
 	.spartan-field-set {
 		@apply gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3;
@@ -655,11 +865,11 @@
 	}
 
 	.spartan-input-otp-group {
-		@apply data-[matches-spartan-invalid=true]:ring-destructive/20 dark:data-[matches-spartan-invalid=true]:ring-destructive/40 data-[matches-spartan-invalid=true]:border-destructive rounded-lg data-[matches-spartan-invalid=true]:ring-3;
+		@apply has-data-[matches-spartan-invalid=true]:ring-destructive/20 dark:has-data-[matches-spartan-invalid=true]:ring-destructive/40 has-data-[matches-spartan-invalid=true]:border-destructive rounded-lg has-data-[matches-spartan-invalid=true]:ring-3;
 	}
 
 	.spartan-input-otp-slot {
-		@apply dark:bg-input/30 border-input has-[brn-input-otp-slot[data-active="true"]]:border-ring has-[brn-input-otp-slot[data-active="true"]]:ring-ring/50 has-[brn-input-otp-slot[data-active="true"]]:data-[matches-spartan-invalid=true]:ring-destructive/20 dark:has-[brn-input-otp-slot[data-active="true"]]:data-[matches-spartan-invalid=true]:ring-destructive/40 data-[matches-spartan-invalid=true]:border-destructive has-[brn-input-otp-slot[data-active="true"]]:data-[matches-spartan-invalid=true]:border-destructive size-8 border-y border-e text-sm transition-all outline-none first:rounded-s-lg first:border-s last:rounded-e-lg has-[brn-input-otp-slot[data-active="true"]]:ring-3;
+		@apply dark:bg-input/30 border-input has-[brn-input-otp-slot[data-active="true"]]:border-ring has-[brn-input-otp-slot[data-active="true"]]:ring-ring/50 has-[brn-input-otp-slot[data-active="true"]]:has-data-[matches-spartan-invalid=true]:ring-destructive/20 dark:has-[brn-input-otp-slot[data-active="true"]]:has-data-[matches-spartan-invalid=true]:ring-destructive/40 has-data-[matches-spartan-invalid=true]:border-destructive has-[brn-input-otp-slot[data-active="true"]]:has-data-[matches-spartan-invalid=true]:border-destructive size-8 border-y border-e text-sm transition-all outline-none first:rounded-s-lg first:border-s last:rounded-e-lg has-[brn-input-otp-slot[data-active="true"]]:ring-3;
 	}
 
 	.spartan-input-otp-caret-line {
@@ -857,6 +1067,71 @@
 
 	.spartan-progress-value {
 		@apply text-muted-foreground ms-auto text-sm tabular-nums;
+	}
+
+	/* MARK: Questionnaire */
+	.spartan-questionnaire {
+		@apply gap-4;
+	}
+
+	.spartan-questionnaire-progress {
+		@apply text-xs;
+	}
+
+	.spartan-questionnaire-item {
+		@apply gap-4;
+	}
+
+	.spartan-questionnaire-title {
+		@apply text-base leading-snug font-medium [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4;
+	}
+
+	.spartan-questionnaire-description {
+		@apply text-sm;
+	}
+
+	.spartan-questionnaire-choices {
+		@apply gap-2;
+	}
+
+	.spartan-questionnaire-choice {
+		@apply border-input hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted gap-2.5 rounded-lg border bg-transparent px-3 py-2.5 text-sm transition-colors has-[>input:focus-visible]:ring-3 data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50;
+	}
+
+	.spartan-questionnaire-choice-indicator {
+		@apply border-input group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground dark:bg-input/30 dark:group-data-checked/questionnaire-choice:bg-primary pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full;
+	}
+
+	.spartan-questionnaire-choice-indicator-dot {
+		@apply bg-primary-foreground size-2 rounded-full;
+	}
+
+	.spartan-questionnaire-choice-indicator-check {
+		@apply text-[length:--spacing(3.5)];
+	}
+
+	.spartan-questionnaire-choice-content {
+		@apply gap-0.5;
+	}
+
+	.spartan-questionnaire-choice-description {
+		@apply text-muted-foreground;
+	}
+
+	.spartan-questionnaire-shortcut {
+		@apply border-input bg-background text-muted-foreground pointer-events-none ms-auto inline-flex size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border font-mono text-[0.625rem] leading-none font-medium group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5;
+	}
+
+	.spartan-questionnaire-input {
+		@apply dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base focus-visible:ring-3 aria-invalid:ring-3 md:text-sm;
+	}
+
+	.spartan-questionnaire-error {
+		@apply mt-2 text-sm;
+	}
+
+	.spartan-questionnaire-actions {
+		@apply min-h-11 gap-2 sm:min-h-8;
 	}
 
 	/* MARK: Radio Group */
@@ -1222,6 +1497,31 @@
 	/* MARK: Tooltip */
 	.spartan-tooltip-content {
 		@apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 rounded-md px-3 py-1.5 text-xs;
+	}
+
+	/* MARK: Trace */
+	.spartan-trace {
+		@apply *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50 gap-2 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:focus-visible:ring-3;
+	}
+
+	.spartan-trace-collapsible-trigger {
+		@apply focus-visible:ring-ring/50 gap-1 rounded-md focus-visible:ring-3;
+	}
+
+	.spartan-trace-line {
+		@apply gap-2 text-sm;
+	}
+
+	.spartan-trace-icon {
+		@apply size-4 [&_ng-icon:not([class*='text-'])]:text-[length:--spacing(4)] [[data-slot=trace-title]~&]:-ml-1;
+	}
+
+	.spartan-trace-collapsible-content {
+		@apply duration-200;
+	}
+
+	.spartan-trace-collapsible-content-inner {
+		@apply mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed;
 	}
 
 	/* MARK: Input Group */
