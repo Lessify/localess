@@ -306,8 +306,9 @@ Note the type parameters **swap order**: Material is `<Component, Data, Result>`
 
 ### 5. Width — the one trap that costs real time
 
-`.spartan-dialog-content` is `w-full` inside an auto-sized CDK overlay, so with no width of its own it **shrinks to its content** (the Add
-Locale form came out at 155px). There is no `panelClass: 'sm'` equivalent; width goes in `contentClass`. Two rules:
+`.spartan-dialog-content` is `w-[calc(100vw-2rem)]` since Spartan 1.9 (before, it was `w-full` inside an auto-sized CDK overlay, so with
+no width of its own it **shrank to its content**: the Add Locale form came out at 155px). With no width of its own a dialog is now the
+viewport minus 2rem, clamped to 384px from `sm`. There is no `panelClass: 'sm'` equivalent; width goes in `contentClass`. Two rules:
 
 - **Set width _and_ max-width.** `.spartan-dialog-content` carries `sm:max-w-sm` (384px), and `max-width` beats `width`, so a width utility
   on its own is silently clamped: `contentClass: 'w-xl'` renders **384px, not 576px** (measured).
@@ -317,10 +318,11 @@ Locale form came out at 155px). There is no `panelClass: 'sm'` equivalent; width
 
 | `contentClass`                      | Renders at                                          |
 | ----------------------------------- | --------------------------------------------------- |
-| _(none)_                            | ~155px — shrinks to the form                        |
+| _(none)_                            | 384px — `w-[calc(100vw-2rem)]` clamped by `sm:max-w-sm` |
 | `'w-xl'`                            | 384px — clamped by `sm:max-w-sm`                    |
 | `'w-xl! max-w-xl!'`                 | 576px                                               |
 | `'sm:w-[640px]! sm:max-w-[640px]!'` | 640px — matches the old Material `panelClass: 'sm'` |
+| `'w-fit! max-w-[…]!'`               | the content's width — what `w-full` gave before 1.9 (image preview) |
 
 ### 6. Tests
 
@@ -608,13 +610,13 @@ for separators:
 } }
 ```
 
-Move the data into a separate shared file to avoid duplication across dialogs. See `apps/web/src/app/features/admin/users/user-permissions.ts` as a
-reference:
+Move the data into a separate shared file to avoid duplication across dialogs. Admin → Users used this pattern for its
+permission checkboxes until users got one role (2026-10-20); its options now live the same way in
+`apps/web/src/app/shared/models/user-role.model.ts`:
 
 ```typescript
-export interface UserPermission { id: string; label: string; desc: string; }
-export interface UserPermissionGroup { label: string; permissions: UserPermission[]; }
-export const USER_PERMISSION_GROUPS: UserPermissionGroup[] = [ ... ];
+export interface UserRoleOption { id: UserRole; label: string; desc: string; }
+export const USER_ROLE_OPTIONS: readonly UserRoleOption[] = [ ... ];
 ```
 
 ---

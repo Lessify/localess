@@ -4,9 +4,10 @@
  *
  * Two rules are baked into every value here:
  *
- * - **Width and max-width together.** `.spartan-dialog-content` is `w-full` inside an auto-sized
- *   CDK overlay and carries `sm:max-w-sm` (384px). `max-width` beats `width`, so a lone width
- *   utility is silently clamped to 384px.
+ * - **Width and max-width together.** `.spartan-dialog-content` is `w-[calc(100vw-2rem)]` (Spartan
+ *   1.9+; it was `w-full`, which shrank to the content in the auto-sized CDK overlay) and carries
+ *   `sm:max-w-sm` (384px). `max-width` beats `width`, so a lone width utility is silently clamped
+ *   to 384px, and a lone max-width lets the box grow to the viewport.
  * - **`!` on every utility.** The nova sheet lives inside `@scope (.style-nova)`, where proximity
  *   outranks source order - an unscoped utility loses to the component's own scoped rule for the
  *   same property however the CSS is ordered. Reordering does not help; `!` does.
@@ -41,5 +42,8 @@ export const DIALOG_WIDTH_XL = 'sm:w-[1280px]! sm:max-w-[1280px]! max-h-[calc(10
 export const DIALOG_WIDTH_FULL_SCREEN =
   'w-[calc(100vw-24px)]! max-w-[calc(100vw-24px)]! max-h-[calc(100vh-24px)] grid-rows-[minmax(0,1fr)]';
 
-/** Was `panelClass: 'image-preview'`. The image's own min/max sizing lives on the `img` element. */
-export const DIALOG_WIDTH_IMAGE_PREVIEW = 'max-w-[calc(100vw-80px)]!';
+/**
+ * Was `panelClass: 'image-preview'`. The image's own min/max sizing lives on the `img` element; `w-fit!` keeps the
+ * box at the media's size, since `.spartan-dialog-content` itself is `w-[calc(100vw-2rem)]` (Spartan 1.9+).
+ */
+export const DIALOG_WIDTH_IMAGE_PREVIEW = 'w-fit! max-w-[calc(100vw-80px)]!';

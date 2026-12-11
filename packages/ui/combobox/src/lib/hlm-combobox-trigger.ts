@@ -6,10 +6,11 @@ import { BrnComboboxAnchor, BrnComboboxPopoverTrigger, BrnComboboxTrigger } from
 import { BrnFieldControlDescribedBy } from '@spartan-ng/brain/field';
 import { ButtonVariants, HlmButton } from '@spartan-ng/helm/button';
 import { hlm } from '@spartan-ng/helm/utils';
-import type { ClassValue } from 'clsx';
+import type { ClassValue } from 'cn';
 
 @Component({
 	selector: 'hlm-combobox-trigger',
+	exportAs: 'hlmComboboxTrigger',
 	imports: [
 		NgIcon,
 		HlmButton,

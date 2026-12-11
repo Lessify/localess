@@ -14,10 +14,12 @@ type HlmDialogContentContext = {
 	$component?: ComponentType<unknown>;
 	$dynamicComponentClass?: string;
 	$showCloseButton?: boolean;
+	$closeLabel?: string;
 };
 
 @Component({
 	selector: 'hlm-dialog-content',
+	exportAs: 'hlmDialogContent',
 	imports: [NgComponentOutlet, HlmButton, HlmDialogClose, NgIcon],
 	providers: [provideIcons({ lucideX })],
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,7 +36,7 @@ type HlmDialogContentContext = {
 
 		@if (showCloseButton()) {
 			<button hlmBtn variant="ghost" size="icon-sm" class="spartan-dialog-close" hlmDialogClose>
-				<span class="sr-only">close</span>
+				<span class="sr-only">{{ closeLabel() }}</span>
 				<ng-icon name="lucideX" />
 			</button>
 		}
@@ -47,6 +49,7 @@ export class HlmDialogContent {
 	public readonly showCloseButton = input<boolean, BooleanInput>(this._dialogContext?.$showCloseButton ?? true, {
 		transform: booleanAttribute,
 	});
+	public readonly closeLabel = input<string>(this._dialogContext?.$closeLabel ?? 'Close');
 
 	public readonly state = computed(() => this._dialogRef?.state() ?? 'closed');
 
@@ -54,6 +57,9 @@ export class HlmDialogContent {
 	private readonly _dynamicComponentClass = this._dialogContext?.$dynamicComponentClass;
 
 	constructor() {
-		classes(() => ['spartan-dialog-content relative mx-auto w-full outline-none sm:mx-0', this._dynamicComponentClass]);
+		classes(() => [
+			'spartan-dialog-content relative mx-auto w-[calc(100vw-2rem)] outline-none sm:mx-0',
+			this._dynamicComponentClass,
+		]);
 	}
 }

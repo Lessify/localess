@@ -15,11 +15,11 @@ export * from './lib/hlm-popover-title';
 export * from './lib/hlm-popover-trigger';
 
 export const HlmPopoverImports = [
-  HlmPopover,
-  HlmPopoverContent,
-  HlmPopoverDescription,
-  HlmPopoverHeader,
-  HlmPopoverPortal,
-  HlmPopoverTitle,
-  HlmPopoverTrigger,
+	HlmPopover,
+	HlmPopoverContent,
+	HlmPopoverDescription,
+	HlmPopoverHeader,
+	HlmPopoverPortal,
+	HlmPopoverTitle,
+	HlmPopoverTrigger,
 ] as const;
