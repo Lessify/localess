@@ -311,10 +311,10 @@ export class FeaturesComponent implements OnInit {
   ];
 
   communitySideMenu: SideMenuItem[] = [
-    { link: 'https://localess.org', label: 'Visit Localess.ORG', icon: 'lucideEarth' },
-    { link: 'https://localess.org/docs', label: 'Documentation', icon: 'lucideBookOpen' },
-    { link: 'https://github.com/Lessify/localess', label: 'Code', icon: 'lucideCode' },
-    { link: 'https://github.com/Lessify/localess/issues', label: 'Feedback', icon: 'lucideSend' },
+    { link: 'https://localess.app', label: 'Visit Localess.APP', icon: 'lucideEarth' },
+    { link: 'https://localess.app/docs', label: 'Documentation', icon: 'lucideBookOpen' },
+    { link: 'https://github.com/localess/localess', label: 'Code', icon: 'lucideCode' },
+    { link: 'https://github.com/localess/localess/issues', label: 'Feedback', icon: 'lucideSend' },
   ];
 
   private destroyRef = inject(DestroyRef);
@@ -325,7 +325,7 @@ export class FeaturesComponent implements OnInit {
     const reposService = this.reposService;
 
     reposService
-      .reposGetLatestRelease({ owner: 'Lessify', repo: 'localess' })
+      .reposGetLatestRelease({ owner: 'localess', repo: 'localess' })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: value => {

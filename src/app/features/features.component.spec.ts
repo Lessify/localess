@@ -150,7 +150,7 @@ describe('FeaturesComponent', () => {
   it('reports a new version when the GitHub tag is ahead of this build', () => {
     const fixture = configureModule({
       ...whatsNewDefaults,
-      latestRelease: { tag_name: NEWER_VERSION, html_url: `https://github.com/Lessify/localess/releases/tag/${NEWER_VERSION}` },
+      latestRelease: { tag_name: NEWER_VERSION, html_url: `https://github.com/localess/localess/releases/tag/${NEWER_VERSION}` },
     });
     fixture.detectChanges();
 

@@ -5,7 +5,7 @@ import { WhatsNewRelease } from './whats-new.model';
  * living in Firestore: these describe the code the user is running, so they must move with it.
  *
  * Items summarise a release rather than reproducing its change log - the full notes live at
- * https://github.com/Lessify/localess/releases.
+ * https://github.com/localess/localess/releases.
  */
 export const WHATS_NEW: WhatsNewRelease[] = [
   {

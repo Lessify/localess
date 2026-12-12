@@ -3,7 +3,7 @@
 [//]: # (Please check if your PR fulfills the following requirements:)
 
 [//]: # ()
-[//]: # (- [ ] The commit message follows our guidelines: https://github.com/Lessify/localess/blob/main/CONTRIBUTING.md#commit)
+[//]: # (- [ ] The commit message follows our guidelines: https://github.com/localess/localess/blob/main/CONTRIBUTING.md#commit)
 
 [//]: # (- [ ] Tests for the changes have been added &#40;for bug fixes / features&#41;)
 
