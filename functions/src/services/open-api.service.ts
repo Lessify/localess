@@ -472,11 +472,11 @@ export function generateOpenApi(schemasById: Map<string, Schema>): OpenAPIObject
       },
       license: {
         name: 'MIT License',
-        url: 'https://github.com/Lessify/localess/blob/main/LICENSE',
+        url: 'https://github.com/localess/localess/blob/main/LICENSE',
       },
     },
     externalDocs: {
-      url: 'https://localess.org/docs/openapi',
+      url: 'https://localess.app/docs/openapi',
       description: 'Localess Documentation',
     },
     paths: {

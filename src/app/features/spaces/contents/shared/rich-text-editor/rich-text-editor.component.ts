@@ -113,7 +113,7 @@ export class RichTextEditorComponent implements OnDestroy {
             action: {
               type: 'link',
               label: 'Documentation',
-              link: 'https://localess.org/docs/setup/firebase#errors-in-the-user-interface',
+              link: 'https://localess.app/docs/setup/firebase#errors-in-the-user-interface',
             },
           });
         },

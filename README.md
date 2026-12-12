@@ -1,16 +1,16 @@
 <br/>
 <br/>
-<img src="https://github.com/Lessify/localess/wiki/img/logo-adaptive.svg" alt="logo">
+<img src="https://github.com/localess/localess/wiki/img/logo-adaptive.svg" alt="logo">
 <br/>
 <br/>
 
 ----
 
-![GitHub](https://img.shields.io/github/license/Lessify/localess?style=for-the-badge)
+![GitHub](https://img.shields.io/github/license/localess/localess?style=for-the-badge)
 ![GitHub Sponsors](https://img.shields.io/github/sponsors/Lessify?style=for-the-badge)
-![GitHub Repo stars](https://img.shields.io/github/stars/Lessify/Localess?style=for-the-badge)
+![GitHub Repo stars](https://img.shields.io/github/stars/localess/localess?style=for-the-badge)
 
-[![Twitter URL](https://img.shields.io/twitter/url?label=Share%20on%20Twitter&style=for-the-badge&url=https%3A%2F%2Fgithub.com%2FLessify%2Flocaless)](https://twitter.com/intent/tweet?text=Easy%20way%20to%20manage%20your%20app%20localisation&url=https://github.com/Lessify/localess&hashtags=i18n,internationalization,localization)
+[![Twitter URL](https://img.shields.io/twitter/url?label=Share%20on%20Twitter&style=for-the-badge&url=https%3A%2F%2Fgithub.com%2Flocaless%2Flocaless)](https://twitter.com/intent/tweet?text=Easy%20way%20to%20manage%20your%20app%20localisation&url=https://github.com/localess/localess&hashtags=i18n,internationalization,localization)
 ![Twitter Follow](https://img.shields.io/twitter/follow/Lessifyio?style=for-the-badge)
 
 **Localess** is a powerful translation management tool and content management system built using **Angular** and **Firebase**.
@@ -26,10 +26,10 @@ Whether you're a developer looking to expand your app's reach or a business owne
 - You pay only for infrastructure where you deploy the **Localess**.
 
 ## Translations
-![Localess Translation](https://github.com/Lessify/localess/wiki/img/translation-animation.webp)
+![Localess Translation](https://github.com/localess/localess/wiki/img/translation-animation.webp)
 
 ## Content
-![Localess Content](https://github.com/Lessify/localess/wiki/img/content-animation.webp)
+![Localess Content](https://github.com/localess/localess/wiki/img/content-animation.webp)
 
 ## Supporting Localess & Lessify Project
 
@@ -63,9 +63,9 @@ Thank you for considering sponsoring us on GitHub!
 
 ## Documentation
 
-1. [Overview](https://github.com/Lessify/localess/wiki)
-2. [Setup](https://github.com/Lessify/localess/wiki/Setup)
-3. [Integration](https://github.com/Lessify/localess/wiki/Integration)
+1. [Overview](https://github.com/localess/localess/wiki)
+2. [Setup](https://github.com/localess/localess/wiki/Setup)
+3. [Integration](https://github.com/localess/localess/wiki/Integration)
 
 ## Moving to a self-hosted install
 
