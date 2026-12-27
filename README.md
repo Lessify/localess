@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> **This repository has moved.** The Localess source code now lives at **[localess/localess](https://github.com/localess/localess)**.
+>
+> Localess has also moved away from Firebase to a **containerized** deployment. This repository contains the legacy Firebase-based version only.
+> This repository is no longer actively developed — please open issues, pull requests, and discussions in the new repository, and update your clones and forks:
+>
+> ```bash
+> git remote set-url origin https://github.com/localess/localess.git
+> ```
+
 <br/>
 <br/>
 <img src="https://github.com/localess/localess/wiki/img/logo-adaptive.svg" alt="logo">
